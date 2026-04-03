@@ -12,6 +12,7 @@ Commit, push, and open a pr
 
 ### 1. verification-loop
 verification-loop を実行し、全て PASS であることを確認すること。
+ただし auto-execute フローから呼ばれ、既に verification-loop が PASS 済みの場合はスキップしてよい。
 
 ### 2. process-commit
 process-commit を実行し、変更を論理的な単位に分割してコミットする。
