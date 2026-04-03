@@ -12,7 +12,7 @@ Commit, push, and open a pr
 
 ### 1. verification-loop
 verification-loop を実行し、全て PASS であることを確認すること。
-ただし auto-execute フローから呼ばれ、既に verification-loop が PASS 済みの場合はスキップしてよい。
+ただし auto-execute フロー���ら呼ばれ、既に verification-loop が PASS 済みの場合はスキップしてよい。
 
 ### 2. process-commit
 process-commit を実行し、変更を論理的な単位に分割してコミットする。
@@ -27,4 +27,5 @@ process-commit を実行し、変更を論理的な単位に分割してコミ�
 - 提出後は gh pr view --web で差分を共有して完了してください
 
 ### 4. review-flow
-完了後 review-flow を呼び出します
+完了後 review-flow を呼び出します。
+ただし auto-execute フローから呼ばれている場��はスキップ（Phase 6 で別途実行される）。
