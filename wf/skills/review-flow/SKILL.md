@@ -48,3 +48,10 @@ Verdict: APPROVE / WARNING / BLOCK
 - session: コード理解を促進する幾つかの代理質問
     - 〇〇のような入力があった場合、どのような挙動になりますか？
     - この処理のパフォーマンスが気になりますが、どの程度の負荷がかかりますか？
+
+## Cleanup
+レビュー完了後、worktree をクリーンアップします。
+1. `git worktree list` で現在の worktree 一覧を取得
+2. メインリポジトリ以外の worktree（今回作業した worktree）を `git worktree remove <path>` で削除
+3. 削除前にメインリポジトリのディレクトリに `cd` すること
+4. 削除に失敗した場合（未コミットの変更がある等）は警告を出してスキップ
