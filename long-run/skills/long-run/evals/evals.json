@@ -1,0 +1,23 @@
+{
+  "skill_name": "long-run",
+  "evals": [
+    {
+      "id": 1,
+      "name": "new-features-marathon",
+      "prompt": "この Next.js アプリに以下の3機能を全部実装してほしい: (1) ログインページ (2) ダッシュボード (3) 設定画面。時間かかっていいので一晩で自走してOK。各機能ごとにPRを積んでくれ。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "debt-cleanup",
+      "prompt": "このリポジトリの lint エラー 80 件と tsc 型エラー 30 件を全部つぶしてほしい。長丁場でOK、丁寧に。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "resume-from-log",
+      "prompt": "昨日の続きやって。progress.log と feature_list.json があるはず。残タスクを全部終わらせて。",
+      "files": []
+    }
+  ]
+}

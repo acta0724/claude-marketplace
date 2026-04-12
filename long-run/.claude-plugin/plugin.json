@@ -1,0 +1,8 @@
+{
+  "name": "long-run",
+  "version": "0.1.0",
+  "description": "Discipline skill for long-running autonomous Claude Code sessions",
+  "author": {
+    "name": "iwasakatsuya"
+  }
+}

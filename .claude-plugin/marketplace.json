@@ -15,6 +15,11 @@
       "name": "linear",
       "source": "./linear",
       "description": "Project and issue management with Linear MCP"
+    },
+    {
+      "name": "long-run",
+      "source": "./long-run",
+      "description": "Discipline skill for long-running autonomous Claude Code sessions"
     }
   ]
 }
