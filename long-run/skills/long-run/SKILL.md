@@ -169,6 +169,36 @@ git checkout green/<前タスク> -- <対象パス>
 
 rollback は敗北ではなく**正しいリズム**。戻ってから原因を `notes` に書き、アプローチを変えてやり直す。
 
+### 2.7 レートリミット / セッション中断への備え
+
+長時間走っていればリミット到達・ネットワーク断・手動中断は必ず起きる。「今の状態を次セッションが拾える形にしておく」ことが規律の中心。
+
+**普段からの姿勢**（予防）：
+- 作業を小さくコミットする（Phase 2.3）のは、中断されても直近緑コミットまで自動で保たれるため
+- `progress.log` は **追記のたびに fsync される単行ログ** なので、中断されても直前までの記録は残る
+- 1 タスクを 30〜60 分以内の粒度に保つ。長すぎるタスクは Phase 1 の `acceptance` を分割して小さくする
+
+**リミット検知時の手順**（例: 429、"usage limit reached"、"try again at HH:MM" 等のメッセージ）：
+
+1. **即座に状態を保存**（実装の途中でも）：
+   ```bash
+   # 未コミット差分があれば stash に退避
+   git stash push -u -m "<task-id> limit-interrupt $(date -Iseconds)"
+   ```
+2. **progress.log に記録**：
+   ```
+   2026-04-13T14:32:00Z  t003  limit     rate limit hit, stashed WIP (try again ~15:00)
+   ```
+3. **`feature_list.json` は触らない**（in_progress のまま残す）。書き換え中に切れるとファイルを壊す。
+4. ユーザーに状況を 1 行で報告してセッションを閉じる。自動リトライしない（同じ壁に連打してもリミットは解けない）。
+
+**復帰時**：Phase 0.3 のセッション跨ぎ手順をそのまま適用する。`progress.log` の最終行が `limit` なら中断起因と分かるので、`git stash list` で該当 stash を確認し、以下のどちらかを判断：
+
+- **続行可能**（差分が小さく記憶も残っている）: `git stash pop` して 2.1 から再開
+- **把握不能**（セッション跨ぎで文脈が失せた）: 2.6 の rollback 扱い。stash は消さず、green タグまで戻して TDD で再着手
+
+stash を消すのは当該タスクが `done` になった後のみ（`git stash drop`）。ヒントとして残しておく価値がある。
+
 ---
 
 ## Phase 3: 完了合意
@@ -197,7 +227,11 @@ rollback は敗北ではなく**正しいリズム**。戻ってから原因を 
 2026-04-13T10:52:00Z  t001  verify    build/type/test/playwright 緑
 2026-04-13T10:53:00Z  t001  done      green/t001 タグ付与
 2026-04-13T11:00:00Z  t002  rollback  テスト 3 回失敗、green/t001 に戻す
+2026-04-13T14:32:00Z  t003  limit     rate limit hit, stashed WIP (try again ~15:00)
+2026-04-13T15:05:00Z  t003  resume    stash pop して再開
 ```
+
+動詞の区別（特に `limit` / `rollback` / `resume`）が再開時のトリアージを高速化する。
 
 このログは**次回セッションの Phase 0.3 で読まれる**ことで連続性を保つ。
 
