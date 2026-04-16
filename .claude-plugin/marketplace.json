@@ -15,6 +15,11 @@
       "name": "linear",
       "source": "./linear",
       "description": "Project and issue management with Linear MCP"
+    },
+    {
+      "name": "karpathy-guidelines",
+      "source": "./karpathy-guidelines",
+      "description": "LLMコーディングの典型的な失敗を防ぐ行動ガイドライン（Simplicity / Surgical Changes / Goal-Driven）"
     }
   ]
 }

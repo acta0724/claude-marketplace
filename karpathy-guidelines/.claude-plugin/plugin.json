@@ -1,0 +1,8 @@
+{
+  "name": "karpathy-guidelines",
+  "version": "0.1.0",
+  "description": "LLMコーディングの典型的な失敗（過剰実装・余計な改変・ゴール不明瞭）を防ぐ行動ガイドライン",
+  "author": {
+    "name": "iwasakatsuya"
+  }
+}
